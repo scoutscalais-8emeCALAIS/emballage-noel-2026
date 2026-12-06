@@ -28,6 +28,11 @@ button:hover { background: #256628; }
 
 .status { text-align: center; font-size: 13px; color: #b00020; min-height: 18px; }
 
+.day-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; position: sticky; top: 0; z-index: 4; margin: 0 8px 8px; padding: 8px; background: #fff; border: 1px solid #d6d6d6; border-radius: 6px; }
+.day-selector[hidden] { display: none; }
+.day-selector button { min-height: 42px; background: #eee; color: #222; border: 1px solid #8f86e8; font-weight: bold; }
+.day-selector button[aria-pressed="true"] { background: #fff2a8; border-color: #3730a3; }
+
 .table-wrap { overflow: auto; max-height: 80vh; margin: 0 8px 24px; }
 table { border-collapse: separate; border-spacing: 0; font-size: 14px; }
 th, td { border: 1px solid #b9b3f0; padding: 0; min-width: 96px; height: 30px; text-align: center; }
@@ -47,8 +52,26 @@ select.rep.oui { background: #b7f0b1; color: #0b5d0b; }
 select.rep.non { background: #ffd0d0; color: #9b1c1c; }
 select.rep.valide { background: #3730a3; color: #fff; }
 
+body.mobile-test-mode .table-wrap { max-height: none; }
+body.mobile-test-mode #grid { width: 100%; table-layout: fixed; }
+
 @media (max-width: 700px) {
   .banner { flex-direction: column; }
   .logo { border-right: 0; border-bottom: 2px solid #3a9a3a; }
   th.name-head, td.name { min-width: 150px; }
+
+  body.mobile-test-mode .day-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.mobile-test-mode th,
+  body.mobile-test-mode td { min-width: 0; height: 40px; }
+  body.mobile-test-mode th.name-head,
+  body.mobile-test-mode td.name { width: 138px; min-width: 138px; max-width: 138px; }
+  body.mobile-test-mode th.slot,
+  body.mobile-test-mode td.response-cell,
+  body.mobile-test-mode td.total { width: auto; min-width: 0; }
+  body.mobile-test-mode th.slot { padding: 2px 0; font-size: 11px; line-height: 1.1; }
+  body.mobile-test-mode td.name { padding: 4px; white-space: normal; overflow-wrap: anywhere; }
+  body.mobile-test-mode td.name .who { display: block; padding-right: 38px; }
+  body.mobile-test-mode td.name .actions { position: absolute; top: 3px; right: 2px; display: flex; flex-direction: column; float: none; opacity: 1; }
+  body.mobile-test-mode td.name .actions button { width: 20px; height: 18px; padding: 0; font-size: 12px; }
+  body.mobile-test-mode select.rep { min-height: 38px; padding: 0 1px; font-size: 12px; }
 }
