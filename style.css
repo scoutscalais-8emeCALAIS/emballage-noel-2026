@@ -104,6 +104,8 @@ body.mobile-test-mode #grid { width: 100%; table-layout: fixed; }
   .brand { flex-basis: auto; min-height: 78px; border-right: 0; border-bottom: 2px solid #3a9a3a; }
   .scout-cross { width: 48px; height: 48px; }
   .logo { max-width: 310px; font-size: 20px; }
+  #form .couleurs { flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; }
+  #form .couleurs label { white-space: nowrap; }
   th.name-head, td.name { min-width: 150px; }
 
   body.mobile-test-mode .day-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
