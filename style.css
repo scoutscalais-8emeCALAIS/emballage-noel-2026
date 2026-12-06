@@ -104,8 +104,21 @@ body.mobile-test-mode #grid { width: 100%; table-layout: fixed; }
   .brand { flex-basis: auto; min-height: 78px; border-right: 0; border-bottom: 2px solid #3a9a3a; }
   .scout-cross { width: 48px; height: 48px; }
   .logo { max-width: 310px; font-size: 20px; }
-  #form .couleurs { flex: 1 1 100%; width: 100%; min-width: 0; max-width: 100%; flex-wrap: wrap; }
-  #form .couleurs label { white-space: nowrap; }
+  #form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  #form > label { min-width: 0; }
+  #form > label input { width: 100%; min-width: 0; }
+  #form .couleurs {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #form .couleurs legend { grid-column: 1 / -1; float: none; margin: 0; }
+  #form .couleurs label { justify-content: center; white-space: nowrap; }
+  #form > button { grid-column: 1 / -1; justify-self: start; }
   th.name-head, td.name { min-width: 150px; }
 
   body.mobile-test-mode .day-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
