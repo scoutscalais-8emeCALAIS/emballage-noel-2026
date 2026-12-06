@@ -4,7 +4,7 @@ Page statique (HTML/CSS/JS) + base gratuite Supabase. Aucun serveur à gérer.
 Vous envoyez simplement le lien GitHub Pages aux personnes concernées.
 
 ## Fichiers
-- `index.html`, `style.css`, `app.js` : l'application
+- `index.html`, `style.css`, `app.js`, `logo-croix-scout.svg` : l'application et son logo
 - `config.js` : textes, jours, créneaux, couleurs, clés Supabase
 - `supabase.sql` : création des tables
 
@@ -33,7 +33,8 @@ Après avoir téléversé les fichiers modifiés, ajouter `?vue=mobile` à l’U
 Éditer `jours` dans `config.js` puis ré-envoyer le fichier sur GitHub. Ne pas changer l'`id` d'un jour une fois les inscriptions ouvertes.
 
 ## Fonctionnement et limites
-- Chacun ajoute sa ligne (nom, prénom, couleur) puis choisit Oui/Non ; enregistrement automatique, mise à jour en direct chez les autres.
+- Le bandeau utilise une croix scoute rouge et un titre festif ; les choix Violet, Rouge et Gris utilisent des pastilles colorées. L’angle du tableau indique « Prénom / Nom » et « Créneaux » en diagonale.
+- Chacun ajoute sa ligne (nom, prénom, couleur violet, rouge ou gris) puis choisit Oui/Non ; enregistrement automatique, mise à jour en direct chez les autres.
 - Comme dans l'Excel partagé, tout le monde peut modifier ou supprimer toutes les lignes (✏️ / 🗑️).
 - Le statut `VALIDE` est déjà accepté par la base ; l'interface de validation sera ajoutée ensuite.
 - Plan gratuit Supabase : un projet inactif 7 jours est mis en pause (réactivable en un clic depuis le tableau de bord).

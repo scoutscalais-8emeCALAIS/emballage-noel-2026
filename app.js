@@ -95,11 +95,13 @@
     $("titre").textContent = C.titre;
     $("lieu").textContent = `Lieu : ${C.lieu}.`;
     $("consignes").innerHTML = C.consignes.map((l) => l.replace(/</g, "&lt;")).join("<br>");
-    $("emojis").textContent = C.couleurs.map((c) => c.emoji).join(" ");
+    $("emojis").innerHTML = C.couleurs
+      .map((c) => `<span class="color-dot" style="--dot-color:${c.hex}" title="${c.label}"></span>`)
+      .join(" ");
     $("couleurs").insertAdjacentHTML(
       "beforeend",
       C.couleurs
-        .map((c, i) => `<label><input type="radio" name="couleur" value="${c.id}" ${i === 0 ? "checked" : ""}>${c.emoji} ${c.label}</label>`)
+        .map((c, i) => `<label><input type="radio" name="couleur" value="${c.id}" ${i === 0 ? "checked" : ""}><span class="color-dot" style="--dot-color:${c.hex}" aria-hidden="true"></span>${c.label}</label>`)
         .join("")
     );
   }
@@ -130,7 +132,7 @@
       : C.jours;
     const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
 
-    let h = '<thead><tr><th class="name-head" rowspan="2">Créneaux</th>';
+    let h = '<thead><tr><th class="name-head diagonal-head" rowspan="2"><span class="diagonal-name">Prénom / Nom</span><span class="diagonal-slots">Créneaux</span></th>';
     for (const j of visibleDays) h += `<th class="day" colspan="${j.creneaux.length}">${j.label}</th>`;
     h += "</tr><tr>";
     for (const j of visibleDays) {
@@ -146,7 +148,7 @@
       h += `<tr><td class="name"><span class="actions">
         <button type="button" data-act="edit" data-id="${p.id}" title="Modifier">✏️</button>
         <button type="button" data-act="del" data-id="${p.id}" title="Supprimer">🗑️</button></span>
-        <span class="who"></span> ${col.emoji}</td>`;
+        <span class="who"></span> <span class="color-dot participant-color" style="--dot-color:${col.hex}" title="${col.label}"></span></td>`;
       for (const j of visibleDays) {
         for (const c of j.creneaux) {
           const sid = slotId(j, c);

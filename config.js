@@ -13,9 +13,9 @@ window.CONFIG = {
   ],
 
   couleurs: [
-    { id: "violet", label: "Violet", emoji: "🟣" },
-    { id: "rouge", label: "Rouge", emoji: "🔴" },
-    { id: "gris", label: "Gris", emoji: "🟩" },
+    { id: "violet", label: "Violet", hex: "#7b2cbf" },
+    { id: "rouge", label: "Rouge", hex: "#d62828" },
+    { id: "gris", label: "Gris", hex: "#8a8f98" },
   ],
 
   // id = identifiant stable (ne pas changer une fois les inscriptions ouvertes)

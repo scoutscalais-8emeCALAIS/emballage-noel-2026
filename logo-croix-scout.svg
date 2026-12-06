@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">Croix scoute rouge</title>
+  <rect x="4" y="4" width="172" height="172" rx="32" fill="#fff"/>
+  <path fill="#d62828" d="M57 16h66v26h-20v35h35V57h26v66h-26v-20h-35v35h20v26H57v-26h20v-35H42v20H16V57h26v20h35V42H57z"/>
+</svg>
