@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription Emballage Cadeaux NOEL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="banner">
+    <div class="logo" id="logo"></div>
+    <div class="banner-text">
+      <h1 id="titre"></h1>
+      <p class="lieu" id="lieu"></p>
+      <p class="consignes" id="consignes"></p>
+      <p class="alerte">‼️ Je précise ma présence en répondant par <b>Oui</b> ou <b>Non</b> ‼️</p>
+      <p class="appel">Je renseigne mon nom, prénom et ma couleur <span id="emojis"></span></p>
+    </div>
+  </header>
+
+  <div class="demo" id="demo" hidden>
+    Mode démonstration : les données restent dans ce navigateur. Configurez Supabase dans config.js (voir README).
+  </div>
+
+  <section class="card">
+    <h2>Mon inscription</h2>
+    <form id="form" autocomplete="off">
+      <label>Nom <input id="nom" required maxlength="60"></label>
+      <label>Prénom <input id="prenom" required maxlength="60"></label>
+      <fieldset class="couleurs" id="couleurs"><legend>Couleur</legend></fieldset>
+      <button type="submit">Ajouter ma ligne</button>
+    </form>
+    <p class="hint">Ensuite, choisissez Oui / Non dans les créneaux de votre ligne ci-dessous (enregistrement automatique).</p>
+  </section>
+
+  <div class="status" id="status"></div>
+  <div class="table-wrap">
+    <table id="grid"></table>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
