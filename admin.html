@@ -6,7 +6,7 @@
   <title>Administration - Inscription Emballage Cadeaux</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="admin-page">
   <header class="banner">
     <div class="brand">
       <img class="scout-cross" src="logo-croix-scout.svg" alt="Croix scoute rouge">
@@ -50,7 +50,13 @@
     <section class="card" id="admin-panel" hidden>
       <div class="admin-toolbar">
         <p>Connecté en tant qu’administrateur.</p>
-        <button id="logout" type="button">Se déconnecter</button>
+        <div class="admin-toolbar-actions">
+          <div class="admin-width-control">
+            <label for="participant-width">Largeur Participant : <output id="participant-width-value">220 px</output></label>
+            <input id="participant-width" type="range" min="120" max="320" step="10" value="220">
+          </div>
+          <button id="logout" type="button">Se déconnecter</button>
+        </div>
       </div>
       <p class="admin-help">Modifiez une réponse dans la liste. Seuls les « Oui » peuvent être validés. Une réponse validée reste visible et verrouillée pour les participants.</p>
       <div class="table-wrap">

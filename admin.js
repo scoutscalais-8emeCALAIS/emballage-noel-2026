@@ -8,7 +8,10 @@
   const recoveryForm = $("recovery-form");
   const forgotPasswordButton = $("forgot-password");
   const grid = $("admin-grid");
+  const participantWidth = $("participant-width");
+  const participantWidthValue = $("participant-width-value");
   const status = $("admin-status");
+  const widthStorageKey = "emballage-noel-admin-participant-width";
   const slotId = (jour, creneau) => `${jour.id}|${creneau}`;
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -212,6 +215,23 @@
   }
 
   client = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+
+  function setParticipantWidth(width, persist) {
+    const min = Number(participantWidth.min);
+    const max = Number(participantWidth.max);
+    const step = Number(participantWidth.step);
+    const bounded = Math.min(max, Math.max(min, Number(width)));
+    const value = Math.round((bounded - min) / step) * step + min;
+    participantWidth.value = String(value);
+    participantWidthValue.textContent = `${value} px`;
+    document.documentElement.style.setProperty("--admin-participant-width", `${value}px`);
+    if (persist) localStorage.setItem(widthStorageKey, String(value));
+  }
+
+  const savedWidth = Number(localStorage.getItem(widthStorageKey));
+  const defaultWidth = window.matchMedia("(max-width: 700px)").matches ? 160 : 220;
+  setParticipantWidth(Number.isFinite(savedWidth) && savedWidth ? savedWidth : defaultWidth, false);
+  participantWidth.addEventListener("input", () => setParticipantWidth(participantWidth.value, true));
 
   function showRecoveryForm() {
     loginPanel.hidden = true;

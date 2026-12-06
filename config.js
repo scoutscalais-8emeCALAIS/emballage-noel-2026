@@ -15,6 +15,7 @@ window.CONFIG = {
   couleurs: [
     { id: "violet", label: "Violet", hex: "#7b2cbf" },
     { id: "rouge", label: "Rouge", hex: "#d62828" },
+    { id: "vert", label: "Vert", hex: "#2e7d32" },
     { id: "gris", label: "Gris", hex: "#8a8f98" },
   ],
 
