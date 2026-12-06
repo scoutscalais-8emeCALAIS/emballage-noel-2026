@@ -40,6 +40,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .admin-login-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
 .admin-login-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .admin-login-form input { padding: 8px; font: inherit; }
+.link-button { padding: 4px; background: transparent; color: #245f9e; text-decoration: underline; }
+.link-button:hover { background: #eaf3fb; }
 .admin-grid td.admin-cell { min-width: 150px; padding: 4px; }
 .admin-person-edit { padding: 0 3px; background: transparent; color: #222; font-size: 12px; }
 .admin-person-edit:hover { background: #d7edff; }

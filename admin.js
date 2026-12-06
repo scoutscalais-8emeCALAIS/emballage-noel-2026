@@ -2,8 +2,11 @@
   const C = window.CONFIG;
   const $ = (id) => document.getElementById(id);
   const loginPanel = $("login-panel");
+  const recoveryPanel = $("recovery-panel");
   const adminPanel = $("admin-panel");
   const loginForm = $("login-form");
+  const recoveryForm = $("recovery-form");
+  const forgotPasswordButton = $("forgot-password");
   const grid = $("admin-grid");
   const status = $("admin-status");
   const slotId = (jour, creneau) => `${jour.id}|${creneau}`;
@@ -210,6 +213,16 @@
 
   client = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
 
+  function showRecoveryForm() {
+    loginPanel.hidden = true;
+    recoveryPanel.hidden = false;
+    adminPanel.hidden = true;
+  }
+
+  client.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") showRecoveryForm();
+  });
+
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = loginForm.querySelector('button[type="submit"]');
@@ -224,6 +237,64 @@
       await requireAdmin();
     } catch (error) {
       setStatus(`Connexion impossible : ${error.message || error}`, true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  forgotPasswordButton.addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    if (!email) {
+      setStatus("Saisis d’abord ton adresse e-mail.", true);
+      $("email").focus();
+      return;
+    }
+
+    forgotPasswordButton.disabled = true;
+    setStatus("");
+    try {
+      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      setStatus("E-mail envoyé. Ouvre le lien reçu pour choisir un nouveau mot de passe.");
+    } catch (error) {
+      setStatus(`Envoi impossible : ${error.message || error}`, true);
+    } finally {
+      forgotPasswordButton.disabled = false;
+    }
+  });
+
+  recoveryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = $("new-password").value;
+    if (password !== $("confirm-password").value) {
+      setStatus("Les deux mots de passe ne correspondent pas.", true);
+      return;
+    }
+
+    const button = recoveryForm.querySelector('button[type="submit"]');
+    button.disabled = true;
+    setStatus("");
+    try {
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      if (!data.session) throw new Error("Le lien est invalide ou expiré. Demande un nouveau lien.");
+
+      const { error: updateError } = await client.auth.updateUser({ password });
+      if (updateError) throw updateError;
+
+      window.history.replaceState(null, document.title, window.location.pathname);
+      recoveryForm.reset();
+      recoveryPanel.hidden = true;
+      loginPanel.hidden = false;
+      const { error: signOutError } = await client.auth.signOut();
+      if (signOutError) {
+        setStatus("Mot de passe modifié, mais la déconnexion a échoué. Ferme cette page avant de continuer.", true);
+        return;
+      }
+      setStatus("Mot de passe modifié. Réautorise ton compte admin dans Supabase, puis connecte-toi.");
+    } catch (error) {
+      setStatus(`Réinitialisation impossible : ${error.message || error}`, true);
     } finally {
       button.disabled = false;
     }
@@ -258,9 +329,26 @@
     runAdminAction(() => toggleValidation(button.dataset.p, button.dataset.s));
   });
 
-  requireAdmin().catch((error) => {
-    loginPanel.hidden = false;
-    adminPanel.hidden = true;
-    setStatus(`Erreur d’accès : ${error.message || error}`, true);
-  });
+  const recoveryHash = new URLSearchParams(window.location.hash.slice(1)).get("type");
+  const recoveryQuery = new URLSearchParams(window.location.search).get("type");
+  if (recoveryHash === "recovery" || recoveryQuery === "recovery") {
+    showRecoveryForm();
+    client.auth.getSession().then(({ data, error }) => {
+      if (error) throw error;
+      if (!data.session) throw new Error("Le lien est invalide ou expiré. Demande un nouveau lien.");
+      window.history.replaceState(null, document.title, window.location.pathname);
+    }).catch((error) => {
+      window.history.replaceState(null, document.title, window.location.pathname);
+      recoveryPanel.hidden = true;
+      loginPanel.hidden = false;
+      setStatus(`Lien de réinitialisation indisponible : ${error.message || error}`, true);
+    });
+  } else {
+    requireAdmin().catch((error) => {
+      loginPanel.hidden = false;
+      recoveryPanel.hidden = true;
+      adminPanel.hidden = true;
+      setStatus(`Erreur d’accès : ${error.message || error}`, true);
+    });
+  }
 })();

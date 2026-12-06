@@ -29,6 +29,21 @@
           <input id="password" type="password" autocomplete="current-password" required>
         </label>
         <button type="submit">Se connecter</button>
+        <button class="link-button" id="forgot-password" type="button">Mot de passe oublié ?</button>
+      </form>
+    </section>
+
+    <section class="card" id="recovery-panel" hidden>
+      <h2>Choisir un nouveau mot de passe</h2>
+      <p class="admin-help">Saisis ton nouveau mot de passe deux fois.</p>
+      <form class="admin-login-form" id="recovery-form" autocomplete="on">
+        <label>Nouveau mot de passe
+          <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label>Confirmer le mot de passe
+          <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <button type="submit">Enregistrer le mot de passe</button>
       </form>
     </section>
 
