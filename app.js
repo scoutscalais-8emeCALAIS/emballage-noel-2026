@@ -3,6 +3,8 @@
   const $ = (id) => document.getElementById(id);
   const colorOf = (id) => C.couleurs.find((c) => c.id === id) || C.couleurs[0];
   const slotId = (jour, creneau) => `${jour.id}|${creneau}`;
+  const isValidated = (response) =>
+    typeof response.est_validee === "boolean" ? response.est_validee : response.valeur === "valide";
   const mobileView = new URLSearchParams(window.location.search).get("vue") === "mobile";
 
   // ---------- Couche données : Supabase, ou localStorage en mode démo ----------
@@ -125,7 +127,7 @@
   }
 
   function renderGrid() {
-    const byKey = new Map(state.reponses.map((r) => [r.participant_id + "|" + r.slot_id, r.valeur]));
+    const byKey = new Map(state.reponses.map((r) => [r.participant_id + "|" + r.slot_id, r]));
     const table = $("grid");
     const visibleDays = mobileView
       ? [C.jours.find((jour) => jour.id === selectedDayId) || C.jours[0]]
@@ -145,21 +147,27 @@
 
     for (const p of state.participants) {
       const col = colorOf(p.couleur);
+      const participantLocked = state.reponses.some((r) => r.participant_id === p.id && isValidated(r));
       h += `<tr><td class="name"><span class="actions">
-        <button type="button" data-act="edit" data-id="${p.id}" title="Modifier">✏️</button>
-        <button type="button" data-act="del" data-id="${p.id}" title="Supprimer">🗑️</button></span>
+        <button type="button" data-act="edit" data-id="${p.id}" title="Modifier" ${participantLocked ? "disabled" : ""}>✏️</button>
+        <button type="button" data-act="del" data-id="${p.id}" title="Supprimer" ${participantLocked ? "disabled" : ""}>🗑️</button></span>
         <span class="who"></span> <span class="color-dot participant-color" style="--dot-color:${col.hex}" title="${col.label}"></span></td>`;
       for (const j of visibleDays) {
         for (const c of j.creneaux) {
           const sid = slotId(j, c);
-          const v = byKey.get(p.id + "|" + sid) || "";
+          const response = byKey.get(p.id + "|" + sid);
+          const v = response ? response.valeur : "";
           const key = p.id + "|" + sid;
-          h += `<td class="response-cell"><select class="rep ${v}" data-key="${key}" data-p="${p.id}" data-s="${sid}">
-            <option value="" ${v === "" ? "selected" : ""}></option>
-            <option value="oui" ${v === "oui" ? "selected" : ""}>Oui</option>
-            <option value="non" ${v === "non" ? "selected" : ""}>Non</option>
-            ${v === "valide" ? '<option value="valide" selected>VALIDE</option>' : ""}
-          </select></td>`;
+          if (response && isValidated(response)) {
+            const answer = v === "valide" ? "À préciser" : v === "oui" ? "Oui" : "Non";
+            h += `<td class="response-cell validated"><span class="validated-answer"><span class="answer-value">${answer}</span><span class="validated-badge">✓ Validé</span></span></td>`;
+          } else {
+            h += `<td class="response-cell"><select class="rep ${v}" data-key="${key}" data-p="${p.id}" data-s="${sid}">
+              <option value="" ${v === "" ? "selected" : ""}></option>
+              <option value="oui" ${v === "oui" ? "selected" : ""}>Oui</option>
+              <option value="non" ${v === "non" ? "selected" : ""}>Non</option>
+            </select></td>`;
+          }
         }
       }
       h += "</tr>";
@@ -169,8 +177,16 @@
     for (const j of visibleDays) {
       for (const c of j.creneaux) {
         const sid = slotId(j, c);
-        const n = state.reponses.filter((r) => r.slot_id === sid && (r.valeur === "oui" || r.valeur === "valide")).length;
+        const n = state.reponses.filter((r) => r.slot_id === sid && r.valeur === "oui" && !isValidated(r)).length;
         h += `<td class="total">${n}</td>`;
+      }
+    }
+    h += '</tr><tr><td class="total-label">TOTAL VALIDE</td>';
+    for (const j of visibleDays) {
+      for (const c of j.creneaux) {
+        const sid = slotId(j, c);
+        const n = state.reponses.filter((r) => r.slot_id === sid && isValidated(r)).length;
+        h += `<td class="total validated-total">${n}</td>`;
       }
     }
     h += "</tr></tfoot>";

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration - Inscription Emballage Cadeaux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="banner">
+    <div class="brand">
+      <img class="scout-cross" src="logo-croix-scout.svg" alt="Croix scoute rouge">
+      <div class="logo" id="logo">Scouts et Guides de Calais</div>
+    </div>
+    <div class="banner-text">
+      <h1>Validation des créneaux</h1>
+      <p>Administration des inscriptions</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="login-panel">
+      <h2>Connexion administrateur</h2>
+      <form class="admin-login-form" id="login-form" autocomplete="on">
+        <label>Adresse e-mail
+          <input id="email" type="email" autocomplete="username" required>
+        </label>
+        <label>Mot de passe
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Se connecter</button>
+      </form>
+    </section>
+
+    <section class="card" id="admin-panel" hidden>
+      <div class="admin-toolbar">
+        <p>Connecté en tant qu’administrateur.</p>
+        <button id="logout" type="button">Se déconnecter</button>
+      </div>
+      <p class="admin-help">Modifiez une réponse dans la liste. Seuls les « Oui » peuvent être validés. Une réponse validée reste visible et verrouillée pour les participants.</p>
+      <div class="table-wrap">
+        <table id="admin-grid" class="admin-grid"></table>
+      </div>
+    </section>
+
+    <p class="status admin-status" id="admin-status" role="status" aria-live="polite"></p>
+    <footer class="footer"><a class="admin-link" href="index.html">Retour aux inscriptions</a></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

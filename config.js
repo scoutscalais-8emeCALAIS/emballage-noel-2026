@@ -4,7 +4,7 @@ window.CONFIG = {
   SUPABASE_URL: "https://kceoucvmuoemkchvsnpj.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_iCACJ9Acl3xQPY-n5AoOmQ_qPmoQkvd",
 
-  titreCourt: "NOEL 2026",
+  titreCourt: "Scouts et Guides de Calais",
   titre: "🎄🎁 Inscription Emballage Cadeaux NOEL 🎅🎄",
   lieu: "Calais vins",
   consignes: [
