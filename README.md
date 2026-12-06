@@ -26,6 +26,9 @@ Ouvrir `index.html` dans le navigateur : sans clés Supabase, les données reste
 3. **Settings → Pages** → Source : *Deploy from a branch*, branche `main`, dossier `/ (root)` → **Save**.
 4. Après ~1 minute, le lien est `https://<votre-compte>.github.io/emballage-noel/` : c'est celui à envoyer par mail.
 
+## Variante de test mobile
+Après avoir téléversé les fichiers modifiés, ajouter `?vue=mobile` à l’URL du site pour afficher un seul jour à la fois avec un sélecteur. L’URL habituelle conserve le tableau complet. Cette variante utilise les mêmes données Supabase.
+
 ## Modifier les jours / créneaux
 Éditer `jours` dans `config.js` puis ré-envoyer le fichier sur GitHub. Ne pas changer l'`id` d'un jour une fois les inscriptions ouvertes.
 

@@ -3,6 +3,7 @@
   const $ = (id) => document.getElementById(id);
   const colorOf = (id) => C.couleurs.find((c) => c.id === id) || C.couleurs[0];
   const slotId = (jour, creneau) => `${jour.id}|${creneau}`;
+  const mobileView = new URLSearchParams(window.location.search).get("vue") === "mobile";
 
   // ---------- Couche données : Supabase, ou localStorage en mode démo ----------
   function createSupabaseStore() {
@@ -86,6 +87,7 @@
 
   // ---------- Rendu ----------
   let state = { participants: [], reponses: [] };
+  let selectedDayId = C.jours[0].id;
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
 
   function renderHeader() {
@@ -102,15 +104,41 @@
     );
   }
 
+  function renderDaySelector() {
+    const selector = $("day-selector");
+    if (!selector.childElementCount) {
+      selector.append(
+        ...C.jours.map((jour) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.day = jour.id;
+          button.textContent = jour.label;
+          return button;
+        })
+      );
+    }
+    selector.querySelectorAll("button[data-day]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.day === selectedDayId));
+    });
+  }
+
   function renderGrid() {
     const byKey = new Map(state.reponses.map((r) => [r.participant_id + "|" + r.slot_id, r.valeur]));
     const table = $("grid");
+    const visibleDays = mobileView
+      ? [C.jours.find((jour) => jour.id === selectedDayId) || C.jours[0]]
+      : C.jours;
     const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
 
     let h = '<thead><tr><th class="name-head" rowspan="2">Créneaux</th>';
-    for (const j of C.jours) h += `<th class="day" colspan="${j.creneaux.length}">${j.label}</th>`;
+    for (const j of visibleDays) h += `<th class="day" colspan="${j.creneaux.length}">${j.label}</th>`;
     h += "</tr><tr>";
-    for (const j of C.jours) for (const c of j.creneaux) h += `<th class="slot">${c}</th>`;
+    for (const j of visibleDays) {
+      for (const c of j.creneaux) {
+        const label = mobileView ? c.replaceAll("H", "") : c;
+        h += `<th class="slot">${label}</th>`;
+      }
+    }
     h += "</tr></thead><tbody>";
 
     for (const p of state.participants) {
@@ -119,12 +147,12 @@
         <button type="button" data-act="edit" data-id="${p.id}" title="Modifier">✏️</button>
         <button type="button" data-act="del" data-id="${p.id}" title="Supprimer">🗑️</button></span>
         <span class="who"></span> ${col.emoji}</td>`;
-      for (const j of C.jours) {
+      for (const j of visibleDays) {
         for (const c of j.creneaux) {
           const sid = slotId(j, c);
           const v = byKey.get(p.id + "|" + sid) || "";
           const key = p.id + "|" + sid;
-          h += `<td><select class="rep ${v}" data-key="${key}" data-p="${p.id}" data-s="${sid}">
+          h += `<td class="response-cell"><select class="rep ${v}" data-key="${key}" data-p="${p.id}" data-s="${sid}">
             <option value="" ${v === "" ? "selected" : ""}></option>
             <option value="oui" ${v === "oui" ? "selected" : ""}>Oui</option>
             <option value="non" ${v === "non" ? "selected" : ""}>Non</option>
@@ -136,7 +164,7 @@
     }
 
     h += '</tbody><tfoot><tr><td class="total-label">TOTAL de OUI</td>';
-    for (const j of C.jours) {
+    for (const j of visibleDays) {
       for (const c of j.creneaux) {
         const sid = slotId(j, c);
         const n = state.reponses.filter((r) => r.slot_id === sid && (r.valeur === "oui" || r.valeur === "valide")).length;
@@ -215,6 +243,19 @@
       guarded(() => store.updateParticipant(p.id, { nom: nom.trim(), prenom: prenom.trim(), couleur: couleur.trim().toLowerCase() }));
     }
   });
+
+  if (mobileView) {
+    document.body.classList.add("mobile-test-mode");
+    $("day-selector").hidden = false;
+    renderDaySelector();
+    $("day-selector").addEventListener("click", (ev) => {
+      const button = ev.target.closest("button[data-day]");
+      if (!button || button.dataset.day === selectedDayId) return;
+      selectedDayId = button.dataset.day;
+      renderDaySelector();
+      renderGrid();
+    });
+  }
 
   renderHeader();
   refresh();
