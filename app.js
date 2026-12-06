@@ -139,8 +139,7 @@
     h += "</tr><tr>";
     for (const j of visibleDays) {
       for (const c of j.creneaux) {
-        const label = mobileView ? c.replaceAll("H", "") : c;
-        h += `<th class="slot">${label}</th>`;
+        h += `<th class="slot">${c}</th>`;
       }
     }
     h += "</tr></thead><tbody>";
