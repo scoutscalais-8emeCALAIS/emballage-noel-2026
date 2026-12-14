@@ -21,6 +21,7 @@ window.CONFIG = {
 
   // id = identifiant stable (ne pas changer une fois les inscriptions ouvertes)
   jours: [
+    { id: "19", label: "SAMEDI 19", creneaux: ["9H-11H", "11H-13H", "13H-15H", "15H-17H", "17H-19H"] },
     { id: "21", label: "LUNDI 21", creneaux: ["9H-11H", "11H-13H", "13H-15H", "15H-17H", "17H-19H"] },
     { id: "22", label: "MARDI 22", creneaux: ["9H-11H", "11H-13H", "13H-15H", "15H-17H", "17H-19H"] },
     { id: "23", label: "MERCREDI 23", creneaux: ["9H-11H", "11H-13H", "13H-15H", "15H-17H", "17H-19H"] },
