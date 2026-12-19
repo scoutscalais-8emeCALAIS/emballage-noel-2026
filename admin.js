@@ -47,7 +47,8 @@
 
     for (const participant of state.participants) {
       const color = C.couleurs.find((item) => item.id === participant.couleur) || C.couleurs[0];
-      html += `<tr><td class="name"><span class="who">${escapeHtml(`${participant.nom} ${participant.prenom}`)}</span> <span class="color-dot participant-color" style="--dot-color:${escapeHtml(color.hex)}" title="${escapeHtml(color.label)}"></span> <button class="admin-person-edit" type="button" data-act="participant" data-p="${escapeHtml(participant.id)}" title="Modifier la personne">✏️</button></td>`;
+      const validatedCount = state.reponses.filter((r) => r.participant_id === participant.id && isValidated(r)).length;
+      html += `<tr><td class="name"><span class="who">${escapeHtml(`${participant.nom} ${participant.prenom}`)}</span> <span class="color-dot participant-color" style="--dot-color:${escapeHtml(color.hex)}" title="${escapeHtml(color.label)}"></span> <span class="validated-count ${validatedCount ? "" : "is-zero"}" title="Créneaux validés">✓ ${validatedCount}</span> <button class="admin-person-edit" type="button" data-act="participant" data-p="${escapeHtml(participant.id)}" title="Modifier la personne">✏️</button></td>`;
       for (const day of C.jours) {
         for (const creneau of day.creneaux) {
           const sid = slotId(day, creneau);

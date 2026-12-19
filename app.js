@@ -146,11 +146,12 @@
 
     for (const p of state.participants) {
       const col = colorOf(p.couleur);
-      const participantLocked = state.reponses.some((r) => r.participant_id === p.id && isValidated(r));
+      const validatedCount = state.reponses.filter((r) => r.participant_id === p.id && isValidated(r)).length;
+      const participantLocked = validatedCount > 0;
       h += `<tr><td class="name"><span class="actions">
         <button type="button" data-act="edit" data-id="${p.id}" title="Modifier" ${participantLocked ? "disabled" : ""}>✏️</button>
         <button type="button" data-act="del" data-id="${p.id}" title="Supprimer" ${participantLocked ? "disabled" : ""}>🗑️</button></span>
-        <span class="who"></span> <span class="color-dot participant-color" style="--dot-color:${col.hex}" title="${col.label}"></span></td>`;
+        <span class="who"></span> <span class="color-dot participant-color" style="--dot-color:${col.hex}" title="${col.label}"></span> <span class="validated-count ${validatedCount ? "" : "is-zero"}" title="Créneaux validés">✓ ${validatedCount}</span></td>`;
       for (const j of visibleDays) {
         for (const c of j.creneaux) {
           const sid = slotId(j, c);

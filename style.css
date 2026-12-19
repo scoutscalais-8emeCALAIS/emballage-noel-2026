@@ -62,6 +62,8 @@ body.admin-page #admin-grid td.name { white-space: normal; overflow-wrap: anywhe
 .login-error { color: #b00020; min-height: 18px; }
 .admin-status { color: #333; }
 .admin-status.error { color: #b00020; }
+.validated-count { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 10px; background: #3730a3; color: #fff; font-size: 12px; font-weight: bold; white-space: nowrap; }
+.validated-count.is-zero { background: #d0d0d0; color: #555; }
 @media (min-width: 701px) {
   body.admin-page #admin-panel { max-width: 98vw; width: 98vw; margin: 12px auto; box-sizing: border-box; }
 }
