@@ -62,6 +62,9 @@ body.admin-page #admin-grid td.name { white-space: normal; overflow-wrap: anywhe
 .login-error { color: #b00020; min-height: 18px; }
 .admin-status { color: #333; }
 .admin-status.error { color: #b00020; }
+@media (min-width: 701px) {
+  body.admin-page #admin-panel { max-width: 98vw; width: 98vw; margin: 12px auto; box-sizing: border-box; }
+}
 
 .day-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; position: sticky; top: 0; z-index: 4; margin: 0 8px 8px; padding: 8px; background: #fff; border: 1px solid #d6d6d6; border-radius: 6px; }
 .day-selector[hidden] { display: none; }
